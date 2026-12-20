@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  index.html - TP7 exo 16
+  page d'accueil : le tableau des personnes + les boutons (schéma du TP slide 44)
+  les données viennent de la base grâce à dataJson.php (slides 73 et 74)
+  à ouvrir avec http://localhost/... et pas en double-cliquant sur le fichier
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des personnes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="carte large">
+        <h1>Gestion des personnes</h1>
+
+        <table id="tableau">
+            <thead>
+                <tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th></tr>
+            </thead>
+            <tbody id="corps"></tbody>
+        </table>
+
+        <!-- en bas du tableau : nombre de lignes et total des points -->
+        <div class="pied">
+            <span id="nbLignes">0 ligne(s)</span>
+            <span id="totalPoints">Total point(s)= 0</span>
+        </div>
+        <p id="message" class="message"></p>
+
+        <!-- les boutons : chaque lien = une flèche du schéma (slide 44) -->
+        <div class="boutons">
+            <a class="btn btn-console"   href="dataJson.php?view=1">Console Tableau</a>
+            <a class="btn btn-supprimer" href="formDelete.php">Supprimer</a>
+            <a class="btn btn-modifier"  href="formUpdate.php">Modifier</a>
+            <a class="btn btn-ajouter"   href="formAdd.php">Ajouter</a>
+        </div>
+    </div>
+
+    <script>
+        // on récupère les personnes avec dataJson.php et on remplit le tableau
+        async function charger() {
+            const corps = document.getElementById("corps");
+            const message = document.getElementById("message");
+            try {
+                const reponse = await fetch("dataJson.php");
+                if (!reponse.ok) { throw new Error("HTTP " + reponse.status); }
+                const personnes = await reponse.json();
+
+                let total = 0;
+                corps.innerHTML = "";
+                personnes.forEach(function (p) {
+                    const tr = document.createElement("tr");
+                    // textContent au lieu de innerHTML pour éviter d'injecter du HTML
+                    [p.id, p.nom, p.prenom, p.points].forEach(function (valeur) {
+                        const td = document.createElement("td");
+                        td.textContent = valeur;
+                        tr.appendChild(td);
+                    });
+                    corps.appendChild(tr);
+                    total += p.points;
+                });
+
+                document.getElementById("nbLignes").textContent = personnes.length + " ligne(s)";
+                document.getElementById("totalPoints").textContent =
+                    "Total point(s)= " + Number(total.toFixed(2));
+                if (personnes.length === 0) { message.textContent = "Aucune personne dans la base."; }
+            } catch (e) {
+                message.textContent = "Impossible de charger les données (serveur MySQL démarré ? page ouverte via http://localhost ?)";
+            }
+        }
+        charger();
+    </script>
+</body>
+</html>

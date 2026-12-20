@@ -1,0 +1,71 @@
+/* style.css - TP7 exo 16 : le style de toutes les pages */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    background: #eef3f7;
+    color: #222;
+}
+
+/* la carte blanche au milieu */
+.carte {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+.carte.large { max-width: 760px; }
+h1, h2 { margin-top: 0; }
+
+/* formulaires */
+label { display: inline-block; min-width: 70px; }
+input[type="text"], input[type="number"] {
+    padding: 6px 8px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    width: 230px;
+    max-width: 100%;
+}
+
+/* tableau des personnes */
+table { width: 100%; border-collapse: collapse; }
+th { background: #007bbd; color: #fff; padding: 10px; text-align: left; }
+td { padding: 10px; border-bottom: 1px solid #ddd; }
+th:first-child, td:first-child { width: 60px; text-align: center; }
+th:last-child,  td:last-child  { width: 90px; text-align: right; }
+
+.pied {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: #f0f0f0;
+}
+.message { color: #a00; min-height: 1.2em; }
+.erreur  { color: #c00; }
+
+/* boutons */
+.boutons { text-align: right; margin-top: 15px; }
+.btn {
+    display: inline-block;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 3px;
+    color: #fff;
+    font: bold 13px Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { opacity: .85; }
+.btn-console   { background: #bf9000; }
+.btn-supprimer { background: #ff0000; }
+.btn-modifier  { background: #000000; }
+.btn-ajouter   { background: #00b100; }
+.btn-annuler   { background: #666666; }
+
+/* affichage du JSON (dataJson.php?view=1) */
+pre.json { background: #f6f6f6; padding: 10px; overflow-x: auto; }
